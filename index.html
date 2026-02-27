@@ -3,42 +3,172 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Multi-Merchant Payment FINAL</title>
+<title>Payment-Ankjb Premium Fullscreen</title>
 <style>
-body {
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
   font-family: Inter, sans-serif;
-  margin:0; padding:20px;
   background: linear-gradient(135deg,#e0c3fc,#8ec5fc);
-  position:relative; overflow-x:hidden;
+  overflow-x: hidden;
 }
-h1 { text-align:center; color:#7c3aed; text-shadow:1px 1px 6px #fff; margin-bottom:20px; }
-.container { max-width:1200px; margin:auto; display:grid; gap:20px; }
-.auth, #dashboard { background:rgba(255,255,255,0.95); padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.15); }
-input, select { width:100%; padding:8px; margin:6px 0; border-radius:6px; border:1px solid #ccc; }
-button { padding:10px; background:#7c3aed; color:white; border:none; border-radius:6px; cursor:pointer; width:100%; margin-top:6px; transition: all 0.2s; }
-button:hover { transform: scale(1.05); box-shadow:0 0 10px #7c3aed; }
-.card-grid { display:grid; grid-template-columns:1fr; gap:16px; }
-@media(min-width:768px){ .card-grid { grid-template-columns:repeat(3,1fr); } }
-.card { position:relative; padding:16px; border-radius:12px; color:#111; overflow:hidden; transition: transform 0.2s, box-shadow 0.2s; }
-.card:hover { transform: scale(1.03); box-shadow:0 0 20px #fff; }
-.shimmer { height:4px; width:100%; background:linear-gradient(to right,#a78bfa,#60a5fa,#f472b6); margin-bottom:8px; animation:skeleton 1.5s infinite; }
-@keyframes skeleton { 0%{background-position:-200px 0;}100%{background-position:200px 0;} }
-.payment { text-align:center; margin-top:10px; }
-.footer { text-align:center; margin-top:30px; color:#555; }
-.footer span { background:linear-gradient(90deg,#fff,#8b5cf6,#fff); -webkit-background-clip:text; color:transparent; }
-.battle { text-align:center; font-weight:bold; font-size:1.1rem; margin-bottom:6px; animation: glowBattle 2s infinite alternate; }
-@keyframes glowBattle { 0%{color:#7c3aed;text-shadow:0 0 4px #fff;}25%{color:#f472b6;text-shadow:0 0 8px #f472b6;}50%{color:#60a5fa;text-shadow:0 0 10px #60a5fa;}75%{color:#fcd34d;text-shadow:0 0 12px #fcd34d;}100%{color:#34d399;text-shadow:0 0 14px #34d399;} }
-/* STAR BACKGROUND */
-.star { position:absolute; width:2px; height:2px; background:white; border-radius:50%; animation: twinkle 2s infinite alternate; }
-@keyframes twinkle { from{opacity:0.2;} to{opacity:1;} }
+h1 {
+  text-align: center;
+  color: #7c3aed;
+  text-shadow: 1px 1px 6px #fff;
+  margin-bottom: 20px;
+}
+.container {
+  max-width: 100%;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-sizing: border-box;
+}
+.auth, #dashboard {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: rgba(255,255,255,0.95);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  overflow-y: auto;
+}
+input, select {
+  width: 100%;
+  padding: 8px;
+  margin: 6px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+button {
+  padding: 10px;
+  background: #7c3aed;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 6px;
+  transition: all 0.2s;
+}
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px #7c3aed;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+  gap: 16px;
+}
+.card {
+  position: relative;
+  padding: 16px;
+  border-radius: 12px;
+  color: #111;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 20px #fff;
+}
+.shimmer {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(to right,#a78bfa,#60a5fa,#f472b6);
+  margin-bottom: 8px;
+  animation: skeleton 1.5s infinite;
+}
+@keyframes skeleton {
+  0% {background-position:-200px 0;}
+  100% {background-position:200px 0;}
+}
+.payment {text-align:center;margin-top:10px;}
+.footer {text-align:center;margin-top:30px;color:#555;}
+.footer span {
+  background: linear-gradient(90deg,#fff,#8b5cf6,#fff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.battle {
+  text-align:center;
+  font-weight:bold;
+  font-size:1.1rem;
+  margin-bottom:6px;
+  animation: glowBattle 2s infinite alternate;
+}
+@keyframes glowBattle {
+  0%{color:#7c3aed;text-shadow:0 0 4px #fff;}
+  25%{color:#f472b6;text-shadow:0 0 8px #f472b6;}
+  50%{color:#60a5fa;text-shadow:0 0 10px #60a5fa;}
+  75%{color:#fcd34d;text-shadow:0 0 12px #fcd34d;}
+  100%{color:#34d399;text-shadow:0 0 14px #34d399;}
+}
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 2s infinite alternate;
+}
+@keyframes twinkle {
+  from {opacity:0.2;} to {opacity:1;}
+}
+.news-container {
+  display: flex;
+  overflow-x: auto;
+  gap: 12px;
+  padding: 10px 0;
+}
+.news-card {
+  min-width: 280px;
+  flex-shrink: 0;
+  background:white;
+  border-radius:12px;
+  padding:10px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+.news-card img {
+  width:100%;
+  height:120px;
+  object-fit:cover;
+  border-radius:8px;
+  margin-bottom:6px;
+}
+.news-card h4 {
+  margin:0 0 4px 0;
+  font-size:1rem;
+  color:#7c3aed;
+}
+.news-card p {
+  margin:0;
+  font-size:0.875rem;
+  color:#333;
+}
+.trend {
+  font-weight:bold;
+  color:#ef4444;
+  margin-top:4px;
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
 </style>
 </head>
 <body>
 
 <script>
-// Stars background
 for(let i=0;i<200;i++){
-  let s = document.createElement('div');
+  let s=document.createElement('div');
   s.className='star';
   s.style.top=Math.random()*100+'%';
   s.style.left=Math.random()*100+'%';
@@ -47,10 +177,13 @@ for(let i=0;i<200;i++){
 }
 </script>
 
-<h1>✨ Multi-Merchant Payment FINAL ✨</h1>
+<h1>✨ Payment-Ankjb Premium Fullscreen ✨</h1>
 <div class="container">
+
 <div class="auth" id="auth">
 <h2>Login / Register</h2>
+<button onclick="loginGoogle()">Login Google (dummy)</button>
+<p>Atau login manual:</p>
 <input id="username" placeholder="Username">
 <input id="password" type="password" placeholder="Password">
 <button onclick="login()">Login</button>
@@ -72,76 +205,81 @@ for(let i=0;i<200;i++){
 <h3>Public Product View</h3>
 <div class="card-grid" id="products"></div>
 
+<h3>Berita Cuan</h3>
+<div class="news-container" id="news"></div>
+
 <div class="footer">Powered By <span>kalsNotDev 🖐</span></div>
 </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
 <script>
-// STORAGE
-let merchants = JSON.parse(localStorage.getItem("merchants")||"[]");
-let products = JSON.parse(localStorage.getItem("products")||"[]");
-let currentMerchant = JSON.parse(localStorage.getItem("currentMerchant")||"null");
+let merchants=JSON.parse(localStorage.getItem("merchants")||"[]");
+let products=JSON.parse(localStorage.getItem("products")||"[]");
+let currentMerchant=null;
 
-function saveData(){ 
+function loginGoogle(){ 
+  const name=prompt("Dummy Google login - masukkan nama user");
+  if(!name)return;
+  currentMerchant={id:Date.now(),username:name};
+  if(!merchants.find(m=>m.username===name)) merchants.push(currentMerchant);
   localStorage.setItem("merchants",JSON.stringify(merchants));
-  localStorage.setItem("products",JSON.stringify(products));
-  localStorage.setItem("currentMerchant",JSON.stringify(currentMerchant));
+  showDashboard();
 }
 
-function login() {
+function login(){
   const u=document.getElementById("username").value;
   const p=document.getElementById("password").value;
-  const m=merchants.find(x=>x.username===u && x.password===p);
+  const m=merchants.find(m=>m.username===u && m.password===p);
   if(!m){document.getElementById("error").innerText="Invalid credentials"; return;}
-  currentMerchant=m; saveData(); showDashboard();
+  currentMerchant=m; showDashboard();
 }
 
-function register() {
+function register(){
   const u=document.getElementById("username").value;
   const p=document.getElementById("password").value;
-  if(merchants.find(x=>x.username===u)){document.getElementById("error").innerText="Username exists"; return;}
-  const m={id:Date.now(), username:u, password:p};
-  merchants.push(m); currentMerchant=m; saveData(); showDashboard();
+  if(merchants.find(m=>m.username===u)){document.getElementById("error").innerText="Username exists"; return;}
+  const m={id:Date.now(),username:u,password:p};
+  merchants.push(m);
+  currentMerchant=m;
+  localStorage.setItem("merchants",JSON.stringify(merchants));
+  showDashboard();
 }
 
-function logout() {
-  currentMerchant=null; saveData();
-  document.getElementById("dashboard").style.display="none";
-  document.getElementById("auth").style.display="block";
-}
+function logout(){ currentMerchant=null; document.getElementById("dashboard").style.display="none"; document.getElementById("auth").style.display="block"; }
 
-function showDashboard() {
+function showDashboard(){
   document.getElementById("auth").style.display="none";
   document.getElementById("dashboard").style.display="block";
   document.getElementById("merchantName").innerText=`${currentMerchant.username} Dashboard`;
   renderProducts();
+  renderNews();
 }
 
-function addProduct() {
+function addProduct(){
   const name=document.getElementById("prodName").value;
   const price=parseFloat(document.getElementById("prodPrice").value);
-  if(!name||!price) return;
-  const p={id:Date.now(), merchantId:currentMerchant.id, name, price};
-  products.push(p); saveData();
+  if(!name||!price)return;
+  const p={id:Date.now(),merchantId:currentMerchant.id,name,price};
+  products.push(p);
+  localStorage.setItem("products",JSON.stringify(products));
   document.getElementById("prodName").value="";
   document.getElementById("prodPrice").value="";
   renderProducts();
 }
 
 function randomGradient(){ 
-  const colors = ['#fbc2eb','#a6c1ee','#fcd3a5','#c1f0f6','#fde2ff','#d9f99d','#fbbf24','#60a5fa'];
+  const colors=['#fbc2eb','#a6c1ee','#fcd3a5','#c1f0f6','#fde2ff','#d9f99d','#fbbf24','#60a5fa'];
   return `linear-gradient(135deg,${colors[Math.floor(Math.random()*colors.length)]},${colors[Math.floor(Math.random()*colors.length)]})`;
 }
 
-function renderProducts() {
+function renderProducts(){
   const container=document.getElementById("products");
   container.innerHTML="";
   products.forEach(p=>{
-    const merchant = merchants.find(m=>m.id===p.merchantId);
+    const merchant=merchants.find(m=>m.id===p.merchantId);
     const div=document.createElement("div");
-    div.className="card";
-    div.style.background=randomGradient();
+    div.className="card"; div.style.background=randomGradient();
     div.innerHTML=`<div class="shimmer"></div>
       <div class="battle">${merchant.username} vs kalsNotDev</div>
       <h3>${p.name}</h3>
@@ -159,10 +297,10 @@ function renderProducts() {
 }
 
 function pay(id){
-  const p=products.find(x=>x.id===id);
-  const method=document.getElementById("method"+id).value;
+  const pSelect=document.getElementById("method"+id);
+  const method=pSelect.value;
   const linkDiv=document.getElementById("paylink"+id);
-  const dummyLink=`https://pay.example.com/${p.name}-${method}`;
+  const dummyLink=`https://pay.example.com/${id}-${method}`;
   linkDiv.innerHTML="";
   QRCode.toCanvas(linkDiv,dummyLink,{width:120});
   const a=document.createElement("a"); a.href=dummyLink; a.innerText="Klik / Scan untuk bayar"; a.target="_blank";
@@ -170,7 +308,26 @@ function pay(id){
   linkDiv.appendChild(a);
 }
 
-if(currentMerchant) showDashboard();
+function renderNews(){
+  const newsContainer=document.getElementById("news");
+  newsContainer.innerHTML="";
+  const dummyNews=[
+    {title:"Harga Emas Naik!", content:"Emas melonjak 2% minggu ini.", img:"https://i.ibb.co/2n9MwnD/emas.jpg", trend:"| | ↑ ↑"},
+    {title:"Bitcoin Terbang!", content:"BTC naik drastis 5% hari ini.", img:"https://i.ibb.co/x5qT2Rm/bitcoin.jpg", trend:"↑ ↑ ↑"},
+    {title:"Saham ABC Menguat", content:"Saham ABC naik 15% minggu ini.", img:"https://i.ibb.co/0jqHpnp/stock.jpg", trend:"| | ↑"},
+    {title:"Investasi Crypto", content:"Cara cepat cuan di pasar crypto.", img:"https://i.ibb.co/YTzVwQD/crypto.jpg", trend:"↑ ↑"},
+    {title:"Dolar Menguat", content:"USD naik terhadap IDR 0.5%", img:"https://i.ibb.co/VxJb4c6/dollar.jpg", trend:"| | ↑"},
+    {title:"Harga Minyak Naik", content:"Minyak mentah naik karena permintaan tinggi.", img:"https://i.ibb.co/2S1G7r9/oil.jpg", trend:"↑ ↑ ↑"}
+  ];
+  dummyNews.forEach(n=>{
+    const div=document.createElement("div");
+    div.className="news-card";
+    div.innerHTML=`<img src="${n.img}" alt="${n.title}"><h4>${n.title}</h4><p>${n.content}</p><div class="trend">${n.trend}</div>`;
+    newsContainer.appendChild(div);
+  });
+}
+renderNews();
 </script>
+
 </body>
   </html>
