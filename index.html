@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi-Merchant Payment FINAL</title>
+<style>
+body {
+  font-family: Inter, sans-serif;
+  margin:0; padding:20px;
+  background: linear-gradient(135deg,#e0c3fc,#8ec5fc);
+  position:relative; overflow-x:hidden;
+}
+h1 { text-align:center; color:#7c3aed; text-shadow:1px 1px 6px #fff; margin-bottom:20px; }
+.container { max-width:1200px; margin:auto; display:grid; gap:20px; }
+.auth, #dashboard { background:rgba(255,255,255,0.95); padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.15); }
+input, select { width:100%; padding:8px; margin:6px 0; border-radius:6px; border:1px solid #ccc; }
+button { padding:10px; background:#7c3aed; color:white; border:none; border-radius:6px; cursor:pointer; width:100%; margin-top:6px; transition: all 0.2s; }
+button:hover { transform: scale(1.05); box-shadow:0 0 10px #7c3aed; }
+.card-grid { display:grid; grid-template-columns:1fr; gap:16px; }
+@media(min-width:768px){ .card-grid { grid-template-columns:repeat(3,1fr); } }
+.card { position:relative; padding:16px; border-radius:12px; color:#111; overflow:hidden; transition: transform 0.2s, box-shadow 0.2s; }
+.card:hover { transform: scale(1.03); box-shadow:0 0 20px #fff; }
+.shimmer { height:4px; width:100%; background:linear-gradient(to right,#a78bfa,#60a5fa,#f472b6); margin-bottom:8px; animation:skeleton 1.5s infinite; }
+@keyframes skeleton { 0%{background-position:-200px 0;}100%{background-position:200px 0;} }
+.payment { text-align:center; margin-top:10px; }
+.footer { text-align:center; margin-top:30px; color:#555; }
+.footer span { background:linear-gradient(90deg,#fff,#8b5cf6,#fff); -webkit-background-clip:text; color:transparent; }
+.battle { text-align:center; font-weight:bold; font-size:1.1rem; margin-bottom:6px; animation: glowBattle 2s infinite alternate; }
+@keyframes glowBattle { 0%{color:#7c3aed;text-shadow:0 0 4px #fff;}25%{color:#f472b6;text-shadow:0 0 8px #f472b6;}50%{color:#60a5fa;text-shadow:0 0 10px #60a5fa;}75%{color:#fcd34d;text-shadow:0 0 12px #fcd34d;}100%{color:#34d399;text-shadow:0 0 14px #34d399;} }
+/* STAR BACKGROUND */
+.star { position:absolute; width:2px; height:2px; background:white; border-radius:50%; animation: twinkle 2s infinite alternate; }
+@keyframes twinkle { from{opacity:0.2;} to{opacity:1;} }
+</style>
+</head>
+<body>
+
+<script>
+// Stars background
+for(let i=0;i<200;i++){
+  let s = document.createElement('div');
+  s.className='star';
+  s.style.top=Math.random()*100+'%';
+  s.style.left=Math.random()*100+'%';
+  s.style.animationDuration=(Math.random()*2+1)+'s';
+  document.body.appendChild(s);
+}
+</script>
+
+<h1>✨ Multi-Merchant Payment FINAL ✨</h1>
+<div class="container">
+<div class="auth" id="auth">
+<h2>Login / Register</h2>
+<input id="username" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<button onclick="register()">Register</button>
+<p id="error" style="color:red;"></p>
+</div>
+
+<div id="dashboard" style="display:none;">
+<button onclick="logout()" style="background:#ef4444;">Logout</button>
+<h2 id="merchantName"></h2>
+
+<div>
+<h3>Add Product</h3>
+<input id="prodName" placeholder="Nama Produk">
+<input id="prodPrice" type="number" placeholder="Harga">
+<button onclick="addProduct()">Tambah Produk</button>
+</div>
+
+<h3>Public Product View</h3>
+<div class="card-grid" id="products"></div>
+
+<div class="footer">Powered By <span>kalsNotDev 🖐</span></div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<script>
+// STORAGE
+let merchants = JSON.parse(localStorage.getItem("merchants")||"[]");
+let products = JSON.parse(localStorage.getItem("products")||"[]");
+let currentMerchant = JSON.parse(localStorage.getItem("currentMerchant")||"null");
+
+function saveData(){ 
+  localStorage.setItem("merchants",JSON.stringify(merchants));
+  localStorage.setItem("products",JSON.stringify(products));
+  localStorage.setItem("currentMerchant",JSON.stringify(currentMerchant));
+}
+
+function login() {
+  const u=document.getElementById("username").value;
+  const p=document.getElementById("password").value;
+  const m=merchants.find(x=>x.username===u && x.password===p);
+  if(!m){document.getElementById("error").innerText="Invalid credentials"; return;}
+  currentMerchant=m; saveData(); showDashboard();
+}
+
+function register() {
+  const u=document.getElementById("username").value;
+  const p=document.getElementById("password").value;
+  if(merchants.find(x=>x.username===u)){document.getElementById("error").innerText="Username exists"; return;}
+  const m={id:Date.now(), username:u, password:p};
+  merchants.push(m); currentMerchant=m; saveData(); showDashboard();
+}
+
+function logout() {
+  currentMerchant=null; saveData();
+  document.getElementById("dashboard").style.display="none";
+  document.getElementById("auth").style.display="block";
+}
+
+function showDashboard() {
+  document.getElementById("auth").style.display="none";
+  document.getElementById("dashboard").style.display="block";
+  document.getElementById("merchantName").innerText=`${currentMerchant.username} Dashboard`;
+  renderProducts();
+}
+
+function addProduct() {
+  const name=document.getElementById("prodName").value;
+  const price=parseFloat(document.getElementById("prodPrice").value);
+  if(!name||!price) return;
+  const p={id:Date.now(), merchantId:currentMerchant.id, name, price};
+  products.push(p); saveData();
+  document.getElementById("prodName").value="";
+  document.getElementById("prodPrice").value="";
+  renderProducts();
+}
+
+function randomGradient(){ 
+  const colors = ['#fbc2eb','#a6c1ee','#fcd3a5','#c1f0f6','#fde2ff','#d9f99d','#fbbf24','#60a5fa'];
+  return `linear-gradient(135deg,${colors[Math.floor(Math.random()*colors.length)]},${colors[Math.floor(Math.random()*colors.length)]})`;
+}
+
+function renderProducts() {
+  const container=document.getElementById("products");
+  container.innerHTML="";
+  products.forEach(p=>{
+    const merchant = merchants.find(m=>m.id===p.merchantId);
+    const div=document.createElement("div");
+    div.className="card";
+    div.style.background=randomGradient();
+    div.innerHTML=`<div class="shimmer"></div>
+      <div class="battle">${merchant.username} vs kalsNotDev</div>
+      <h3>${p.name}</h3>
+      <p>Rp ${p.price}</p>
+      <select id="method${p.id}">
+        <option value="qris">QRIS</option>
+        <option value="gopay">GOPAY</option>
+        <option value="dana">DANA</option>
+        <option value="ovo">OVO</option>
+      </select>
+      <button onclick="pay(${p.id})">Bayar Sekarang</button>
+      <div id="paylink${p.id}" class="payment"></div>`;
+    container.appendChild(div);
+  });
+}
+
+function pay(id){
+  const p=products.find(x=>x.id===id);
+  const method=document.getElementById("method"+id).value;
+  const linkDiv=document.getElementById("paylink"+id);
+  const dummyLink=`https://pay.example.com/${p.name}-${method}`;
+  linkDiv.innerHTML="";
+  QRCode.toCanvas(linkDiv,dummyLink,{width:120});
+  const a=document.createElement("a"); a.href=dummyLink; a.innerText="Klik / Scan untuk bayar"; a.target="_blank";
+  linkDiv.appendChild(document.createElement("br"));
+  linkDiv.appendChild(a);
+}
+
+if(currentMerchant) showDashboard();
+</script>
+</body>
+  </html>
